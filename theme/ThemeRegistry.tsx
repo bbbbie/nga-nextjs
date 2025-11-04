@@ -1,0 +1,23 @@
+// theme/ThemeRegistry.tsx
+"use client"; // Đánh dấu đây là Client Component
+import * as React from "react";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import NextAppDirEmotionCacheProvider from "./EmotionCache";
+import theme from "./theme";
+
+export default function ThemeRegistry({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <NextAppDirEmotionCacheProvider options={{ key: "mui" }}>
+      <ThemeProvider theme={theme}>
+        {/* CssBaseline giúp reset CSS và áp dụng font/màu nền mặc định */}
+        <CssBaseline />
+        {children}
+      </ThemeProvider>
+    </NextAppDirEmotionCacheProvider>
+  );
+}
